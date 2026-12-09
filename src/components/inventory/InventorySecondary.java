@@ -123,6 +123,11 @@ public abstract class InventorySecondary implements Inventory {
         while (this.size() > 0) {
             Map.Pair<String, Integer> item = this.removeAny();
 
+            /*
+             * Combine the hash codes of each items name and quantity
+             * using the XOR Adding each pairs hash which makes the final result
+             * independent of what the order in which items are removed are
+             */
             hash += item.key().hashCode() ^ item.value().hashCode();
 
             temp.add(item.key(), item.value());
