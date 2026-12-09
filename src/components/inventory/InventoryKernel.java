@@ -6,15 +6,13 @@ import components.standard.Standard;
 /**
  * Inventory kernel component with primary methods.
  *
- * @mathmodel type InventoryKernel is modeled by a finite set of pairs
- *            (name: string of character, quantity: integer) with the
- *            function property, where every name is nonempty and
- *            every quantity is positive
  * @initially <pre>
  * ():
  *  ensures
  *   this = {}
  * </pre>
+ *
+ * @author Tejas Naik
  */
 public interface InventoryKernel extends Standard<Inventory> {
 
@@ -28,7 +26,7 @@ public interface InventoryKernel extends Standard<Inventory> {
      * @updates this
      * @requires |name| > 0 and amount > 0
      * @ensures <pre>
-     * quantityOf(name) = #quantityOf(name) + amount  and
+     * quantityOf(name) = #quantityOf(name) + amount and
      * [every other item's quantity in this is the same as in #this]
      * </pre>
      */
@@ -44,8 +42,8 @@ public interface InventoryKernel extends Standard<Inventory> {
      * @updates this
      * @requires 0 < amount <= quantityOf(name)
      * @ensures <pre>
-     * quantityOf(name) = #quantityOf(name) - amount  and
-     * [if quantityOf(name) = 0, then name is no longer in this]  and
+     * quantityOf(name) = #quantityOf(name) - amount and
+     * [if quantityOf(name) = 0, then name is no longer in this] and
      * [every other item's quantity in this is the same as in #this]
      * </pre>
      */
