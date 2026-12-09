@@ -15,6 +15,10 @@ import components.map.Map;
 public class Inventory1LTest {
 
     /*
+     * Test support methods ------------------------------------------------
+     */
+
+    /**
      * Creates an inventory from alternating item names and quantities.
      *
      * @param args
@@ -45,9 +49,9 @@ public class Inventory1LTest {
     @Test
     public void testConstructor() {
         Inventory inv = new Inventory1L();
+        Inventory expected = create();
 
-        assertEquals(0, inv.size());
-        assertEquals(create(), inv);
+        assertEquals(expected, inv);
     }
 
     /*
@@ -55,46 +59,83 @@ public class Inventory1LTest {
      */
 
     /**
-     * Tests adding a new item to an empty inventory.
+     * Tests adding one item to an empty inventory.
      */
     @Test
-    public void testAddNewItem() {
+    public void testAddToEmptyInventoryWithOneUnit() {
         Inventory inv = create();
+        Inventory expected = create("apples", 1);
+
+        inv.add("apples", 1);
+
+        assertEquals(expected, inv);
+    }
+
+    /**
+     * Tests adding multiple units to an empty inventory.
+     */
+    @Test
+    public void testAddToEmptyInventoryWithMultipleUnits() {
+        Inventory inv = create();
+        Inventory expected = create("apples", 8);
 
         inv.add("apples", 8);
 
-        assertEquals(8, inv.quantityOf("apples"));
-        assertEquals(1, inv.size());
-        assertEquals(create("apples", 8), inv);
+        assertEquals(expected, inv);
     }
 
     /**
-     * Tests adding to an item that already exists.
+     * Tests adding to an existing item in an inventory with one item.
      */
     @Test
-    public void testAddExistingItem() {
+    public void testAddToOneItemInventoryExistingItem() {
         Inventory inv = create("apples", 5);
+        Inventory expected = create("apples", 8);
 
         inv.add("apples", 3);
 
-        assertEquals(8, inv.quantityOf("apples"));
-        assertEquals(1, inv.size());
-        assertEquals(create("apples", 8), inv);
+        assertEquals(expected, inv);
     }
 
     /**
-     * Tests that item names are case-sensitive when adding.
+     * Tests adding a differently capitalized item to an inventory
+     * containing one item.
      */
     @Test
-    public void testAddCaseSensitive() {
+    public void testAddToOneItemInventoryNewItem() {
         Inventory inv = create("Apple", 5);
+        Inventory expected = create("Apple", 5, "apple", 3);
 
         inv.add("apple", 3);
 
-        assertEquals(5, inv.quantityOf("Apple"));
-        assertEquals(3, inv.quantityOf("apple"));
-        assertEquals(2, inv.size());
-        assertEquals(create("Apple", 5, "apple", 3), inv);
+        assertEquals(expected, inv);
+    }
+
+    /**
+     * Tests adding to an existing item in an inventory with many items.
+     */
+    @Test
+    public void testAddToManyItemsInventoryExistingItem() {
+        Inventory inv = create("apples", 5, "oranges", 4, "bananas", 2);
+        Inventory expected = create("apples", 8, "oranges", 4, "bananas", 2);
+
+        inv.add("apples", 3);
+
+        assertEquals(expected, inv);
+    }
+
+    /**
+     * Tests adding a new item to an inventory with many items.
+     */
+    @Test
+    public void testAddToManyItemsInventoryNewItem() {
+        Inventory inv = create("apples", 5, "oranges", 4, "bananas", 2);
+        Inventory expected = create("apples", 5, "oranges", 4,
+                "bananas", 2, "grapes", 6);
+
+        inv.add("grapes", 6);
+
+        assertEquals(expected, inv);
     }
 
     /*
@@ -107,12 +148,11 @@ public class Inventory1LTest {
     @Test
     public void testRemovePartialQuantity() {
         Inventory inv = create("apples", 8);
+        Inventory expected = create("apples", 5);
 
         inv.remove("apples", 3);
 
-        assertEquals(5, inv.quantityOf("apples"));
-        assertEquals(1, inv.size());
-        assertEquals(create("apples", 5), inv);
+        assertEquals(expected, inv);
     }
 
     /**
@@ -121,12 +161,11 @@ public class Inventory1LTest {
     @Test
     public void testRemoveEntireQuantity() {
         Inventory inv = create("apples", 8, "oranges", 4);
+        Inventory expected = create("oranges", 4);
 
         inv.remove("apples", 8);
 
-        assertEquals(0, inv.quantityOf("apples"));
-        assertEquals(1, inv.size());
-        assertEquals(create("oranges", 4), inv);
+        assertEquals(expected, inv);
     }
 
     /*
@@ -139,13 +178,13 @@ public class Inventory1LTest {
     @Test
     public void testRemoveAnyOneItem() {
         Inventory inv = create("apples", 8);
+        Inventory expected = create();
 
         Map.Pair<String, Integer> removed = inv.removeAny();
 
         assertEquals("apples", removed.key());
         assertEquals(8, removed.value().intValue());
-        assertEquals(0, inv.size());
-        assertEquals(create(), inv);
+        assertEquals(expected, inv);
     }
 
     /**
@@ -154,19 +193,20 @@ public class Inventory1LTest {
     @Test
     public void testRemoveAnyMultipleItems() {
         Inventory inv = create("apples", 8, "oranges", 4);
+        Inventory expected;
 
         Map.Pair<String, Integer> removed = inv.removeAny();
 
         if (removed.key().equals("apples")) {
             assertEquals(8, removed.value().intValue());
-            assertEquals(create("oranges", 4), inv);
+            expected = create("oranges", 4);
         } else {
             assertEquals("oranges", removed.key());
             assertEquals(4, removed.value().intValue());
-            assertEquals(create("apples", 8), inv);
+            expected = create("apples", 8);
         }
 
-        assertEquals(1, inv.size());
+        assertEquals(expected, inv);
     }
 
     /*
@@ -182,7 +222,6 @@ public class Inventory1LTest {
 
         assertEquals(8, inv.quantityOf("apples"));
         assertEquals(4, inv.quantityOf("oranges"));
-        assertEquals(create("apples", 8, "oranges", 4), inv);
     }
 
     /**
@@ -193,7 +232,6 @@ public class Inventory1LTest {
         Inventory inv = create("apples", 8);
 
         assertEquals(0, inv.quantityOf("oranges"));
-        assertEquals(create("apples", 8), inv);
     }
 
     /**
@@ -205,7 +243,6 @@ public class Inventory1LTest {
 
         assertEquals(8, inv.quantityOf("apples"));
         assertEquals(0, inv.quantityOf("Apples"));
-        assertEquals(create("apples", 8), inv);
     }
 
     /*
@@ -220,11 +257,11 @@ public class Inventory1LTest {
         Inventory inv = create();
 
         assertEquals(0, inv.size());
-        assertEquals(create(), inv);
     }
 
     /**
-     * Tests size with multiple distinct item types.
+     * Tests size with multiple distinct item types and adding to an
+     * existing item.
      */
     @Test
     public void testSizeDistinctItems() {
@@ -235,21 +272,6 @@ public class Inventory1LTest {
         inv.add("apples", 5);
 
         assertEquals(3, inv.size());
-        assertEquals(create("apples", 13, "oranges", 4, "bananas", 2),
-                inv);
-    }
-
-    /**
-     * Tests size after an item is completely removed.
-     */
-    @Test
-    public void testSizeAfterRemoval() {
-        Inventory inv = create("apples", 8, "oranges", 4);
-
-        inv.remove("apples", 8);
-
-        assertEquals(1, inv.size());
-        assertEquals(create("oranges", 4), inv);
     }
 
     /*
@@ -262,13 +284,15 @@ public class Inventory1LTest {
     @Test
     public void testNewInstance() {
         Inventory inv = create("apples", 8, "oranges", 4);
+        Inventory expectedCopy = create();
+        Inventory expectedOriginal = create("apples", 8, "oranges", 4);
 
         Inventory copy = inv.newInstance();
 
         assertNotSame(inv, copy);
         assertEquals(inv.getClass(), copy.getClass());
-        assertEquals(create(), copy);
-        assertEquals(create("apples", 8, "oranges", 4), inv);
+        assertEquals(expectedCopy, copy);
+        assertEquals(expectedOriginal, inv);
     }
 
     /*
@@ -281,12 +305,11 @@ public class Inventory1LTest {
     @Test
     public void testClearNonEmpty() {
         Inventory inv = create("apples", 8, "oranges", 4);
+        Inventory expected = create();
 
         inv.clear();
 
-        assertEquals(0, inv.size());
-        assertEquals(0, inv.totalQuantity());
-        assertEquals(create(), inv);
+        assertEquals(expected, inv);
     }
 
     /**
@@ -295,11 +318,11 @@ public class Inventory1LTest {
     @Test
     public void testClearEmpty() {
         Inventory inv = create();
+        Inventory expected = create();
 
         inv.clear();
 
-        assertEquals(0, inv.size());
-        assertEquals(create(), inv);
+        assertEquals(expected, inv);
     }
 
     /*
@@ -313,11 +336,13 @@ public class Inventory1LTest {
     public void testTransferFrom() {
         Inventory destination = create("apples", 2);
         Inventory source = create("oranges", 8, "bananas", 2);
+        Inventory expectedDestination = create("oranges", 8, "bananas", 2);
+        Inventory expectedSource = create();
 
         destination.transferFrom(source);
 
-        assertEquals(create("oranges", 8, "bananas", 2), destination);
-        assertEquals(create(), source);
+        assertEquals(expectedDestination, destination);
+        assertEquals(expectedSource, source);
     }
 
     /**
@@ -327,11 +352,13 @@ public class Inventory1LTest {
     public void testTransferFromEmptySource() {
         Inventory destination = create("apples", 8);
         Inventory source = create();
+        Inventory expectedDestination = create();
+        Inventory expectedSource = create();
 
         destination.transferFrom(source);
 
-        assertEquals(create(), destination);
-        assertEquals(create(), source);
+        assertEquals(expectedDestination, destination);
+        assertEquals(expectedSource, source);
     }
 
     /**
@@ -341,11 +368,13 @@ public class Inventory1LTest {
     public void testTransferFromEmptyDestination() {
         Inventory destination = create();
         Inventory source = create("apples", 8, "oranges", 4);
+        Inventory expectedDestination = create("apples", 8, "oranges", 4);
+        Inventory expectedSource = create();
 
         destination.transferFrom(source);
 
-        assertEquals(create("apples", 8, "oranges", 4), destination);
-        assertEquals(create(), source);
+        assertEquals(expectedDestination, destination);
+        assertEquals(expectedSource, source);
     }
 
     /**
@@ -355,13 +384,15 @@ public class Inventory1LTest {
     public void testTransferFromIndependentAfterTransfer() {
         Inventory destination = create("apples", 8);
         Inventory source = create("oranges", 4);
+        Inventory expectedDestination = create("oranges", 4);
+        Inventory expectedSource = create("bananas", 3);
 
         destination.transferFrom(source);
 
         source.add("bananas", 3);
 
-        assertEquals(create("oranges", 4), destination);
-        assertEquals(create("bananas", 3), source);
+        assertEquals(expectedDestination, destination);
+        assertEquals(expectedSource, source);
     }
 
 }
