@@ -219,9 +219,11 @@ public class Inventory1LTest {
     @Test
     public void testQuantityOfPresentItem() {
         Inventory inv = create("apples", 8, "oranges", 4);
+        Inventory expected = create("apples", 8, "oranges", 4);
 
         assertEquals(8, inv.quantityOf("apples"));
         assertEquals(4, inv.quantityOf("oranges"));
+        assertEquals(expected, inv);
     }
 
     /**
@@ -230,8 +232,10 @@ public class Inventory1LTest {
     @Test
     public void testQuantityOfAbsentItem() {
         Inventory inv = create("apples", 8);
+        Inventory expected = create("apples", 8);
 
         assertEquals(0, inv.quantityOf("oranges"));
+        assertEquals(expected, inv);
     }
 
     /**
@@ -240,9 +244,11 @@ public class Inventory1LTest {
     @Test
     public void testQuantityOfCaseSensitive() {
         Inventory inv = create("apples", 8);
+        Inventory expected = create("apples", 8);
 
         assertEquals(8, inv.quantityOf("apples"));
         assertEquals(0, inv.quantityOf("Apples"));
+        assertEquals(expected, inv);
     }
 
     /*
@@ -255,8 +261,10 @@ public class Inventory1LTest {
     @Test
     public void testSizeEmpty() {
         Inventory inv = create();
+        Inventory expected = create();
 
         assertEquals(0, inv.size());
+        assertEquals(expected, inv);
     }
 
     /**
@@ -266,12 +274,17 @@ public class Inventory1LTest {
     @Test
     public void testSizeDistinctItems() {
         Inventory inv = create("apples", 8, "oranges", 4, "bananas", 2);
+        Inventory expected = create("apples", 8, "oranges", 4, "bananas", 2);
 
         assertEquals(3, inv.size());
+        assertEquals(expected, inv);
 
         inv.add("apples", 5);
 
+        expected = create("apples", 13, "oranges", 4, "bananas", 2);
+
         assertEquals(3, inv.size());
+        assertEquals(expected, inv);
     }
 
     /*

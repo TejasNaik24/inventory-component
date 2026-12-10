@@ -88,7 +88,7 @@ public abstract class InventorySecondary implements Inventory {
             return true;
         }
 
-        if (!(obj instanceof Inventory)) {
+        if (obj == null || !(obj instanceof Inventory)) {
             return false;
         }
 
@@ -124,9 +124,9 @@ public abstract class InventorySecondary implements Inventory {
             Map.Pair<String, Integer> item = this.removeAny();
 
             /*
-             * Combine the hash codes of each items name and quantity
-             * using the XOR Adding each pairs hash which makes the final result
-             * independent of what the order in which items are removed are
+             * XOR combines the hash codes of an item's name and quantity
+             * into a hash for that item. Adding the item hashes produces
+             * an order-independent result because addition is commutative.
              */
             hash += item.key().hashCode() ^ item.value().hashCode();
 
