@@ -13,11 +13,11 @@ In this assignment, you are tasked with creating a software component from
 scratch using OSU's discipline as follows:
 
 - Create the kernel and enhanced interfaces as described in the
-   [component interfaces docs](03-component-interfaces\03-component-interfaces.md)
+  [component interfaces docs](03-component-interfaces\03-component-interfaces.md)
 - Create the secondary abstract class as described in the
-   [component abstract class docs](04-component-abstract-class\04-component-abstract-class.md)
+  [component abstract class docs](04-component-abstract-class\04-component-abstract-class.md)
 - Create one kernel implementation as described in the
-   [component kernel implementation docs](05-component-kernel-implementation\05-component-kernel-implementation.md)
+  [component kernel implementation docs](05-component-kernel-implementation\05-component-kernel-implementation.md)
 
 In addition, you must complete the following tasks:
 
@@ -76,16 +76,22 @@ a few sentences per question would be ideal.
 > complete the portfolio project, how much better (or worse) do you think you
 > understand software development and why?
 
+**Now that I am done with this Portfolio Project, I feel like I understand the Software Development process better than just knowing how to program. Prior to this project I only knew about software development by implementing the methods and making sure they worked. I now know that there is a lot more to it which includes planning out the structure of the component, what the interface should look like and following the coding standards and testing different situations. While doing the inventory component, I realized how important it is to integrate the other parts together and have the whole thing organized properly. Lastly, I learned that I need to go back and make my code better vs. thinking that just because it works it is good.**
+
 <!-- TODO: discuss -->
 
 > Also, did the portfolio project surface any gaps in your own knowledge of
 > software development. If so, what are those gaps and how did you address them?
+
+**Yes this project did show me that I need to practice more when it comes to figuring out what is a good set of tests and putting a bigger piece of software together. I was more concerned about testing one method at a time vs the various cases. I had to get used to the idea of the layers in the OSU’s components. So I went back thru the class and looked at their examples and then I started to test other things and used the feedback to make the changes needed. The big thing that I realized in the test suite was that testing wasn’t about having lots of tests but there needs to be some kind of structure and system.**
 
 <!-- TODO: discuss -->
 
 > Finally, as a part of completing the portfolio project, to what extent has
 > your perspective of software development changed, if at all? In other words,
 > is software development something you still enjoy? If not, why not?
+
+**My view on what software development is all about has changed. There seems to be alot of thought put into the actual design of the software before and after the code has been written. I learnt that when writing a component it wasn’t just about having the correct output but the code had to be readable, re-useable, maintainable etc. I still enjoy the development aspect as I do enjoy problem solving and seeing something come to fruition. It is however quite frustrating when something doesn’t work and needs to be re-written but I do get satisfaction once I have understood the issue and am able to make the appropriate changes.**
 
 <!-- TODO: discuss -->
 
@@ -95,10 +101,26 @@ a few sentences per question would be ideal.
 > this process. Therefore, the first question is what skills did you pick up
 > through this process?
 
+**This project has allowed me to develop several great technical and professional skills. I have been able to improve on my understanding of what object-oriented programming, interfaces, abstract classes, inheritance, and layered software design is. I also was able to gain more experience on writing systematic unit tests, debugging code, using the Java collections and maps, and implementing common methods such as equals, hashCode, and toString. Outside of programming, I also was able to improve at reading technical documentation, interpreting code review feedback, managing changes with Git, and was breaking a larger assignment into smaller tasks.**
+
 <!-- TODO: discuss -->
 
 > The follow-up question is: could you rephrase these skills you picked up
 > as bullet points that you could put on a resume? Try it below.
+
+**Designed and implemented a reusable Java Inventory component using object-oriented programming and layered software design principles.**
+
+**Developed kernel and enhanced interfaces, an abstract secondary class, and a concrete implementation.**
+
+**Created systematic JUnit test cases to verify component behavior across different inputs and inventory states.**
+
+**Implemented and tested common Java methods, including equals, hashCode, and toString.**
+
+**Applied debugging, code review feedback, and iterative improvements to improve code quality and maintainability.**
+
+**Used Git and GitHub to manage source code, organize commits, and prepare changes for pull request review.**
+
+**Developed two distinct client applications demonstrating the functionality and reuse of the Inventory component.**
 
 <!-- TODO: discuss -->
 
@@ -106,12 +128,16 @@ a few sentences per question would be ideal.
 > In other words, do you now hate the topic you picked? Or, are you even more
 > interested in it? Both outcomes are valuable to your personal development.
 
+**This project has reinforced my desire to continue developing my software engineering abilities. My long term goal is to work in Artificial Intelligence but this project reminded me that the ability to create good quality software is an important skill no matter what area I end up specializing in. Although this wasn’t an AI type project, it did help to improve my understanding of the basics which are important for doing more advanced things. I am still interested in Computer Engineering and AI but now realize the importance of having a good base in software development along with the specialized areas.**
+
 <!-- TODO: discuss -->
 
 > Finally, consider the skills you've picked up and your current career
 > trajectory. What are some things you could do to continue on your
 > career trajectory? Also, who are some mentors you could contact to help
 > you stay on your path?
+
+**For me to progress toward my career goals, I would want to keep building projects that would challenge me to have to apply what I have learned and explore more of advanced areas of computer science. I also would want to continue improving on my programming fundamentals, learn more about software architecture, and gain experience working on things like research-oriented projects. I am very interested in AI research and hope to join a lab so I would like to seek opportunities to work with faculty members on research projects and learn from people who have experience in machine learning and computer science. Professors, research advisors, and experienced software engineers could all help me as valuable mentors. Their feedback and guidance they would give can help me identify areas where I would need to improve and make more and better decisions about my future academic and career opportunities.**
 
 <!-- TODO: discuss -->
 
