@@ -1,89 +1,309 @@
-# Portfolio Project
+# Inventory Component
 
-The purpose of this repo is to provide a framework for creating your own
-component in the software sequence discipline. If you were unsure whether
-or not to make your own, consider the following testimonial:
+A reusable Java inventory management component developed as part of **CSE 2231: Software II — Software Development and Design** at The Ohio State University.
 
-> I really enjoyed the portfolio project! It gave me a stronger understanding
-> of the OSU software discipline while also giving me the flexibility to
-> design something that reflected my interests. This made the experience
-> rewarding and enjoyable as I created a product I was proud of!
+This project implements an inventory data abstraction that allows clients to store, organize, and manage quantities of different items. It follows the OSU CSE component-based software design discipline, using layered interfaces, an abstract secondary implementation, and a concrete map-backed implementation.
 
-## Recommended Steps to Get Started
+The component is demonstrated through two different client applications: a retail stockroom inventory system and a game-inspired loot inventory.
 
-When starting your portfolio project, the following steps should make your life
-a bit easier.
+---
 
-### Step 1: Create a Repo From This Template
+## Overview
 
-<!-- TODO: use GitHub to create a repo from this template -->
+The Inventory component provides a reusable way to represent collections of named items and their associated quantities.
 
-Assuming you're reading this README from GitHub, you can make use of this
-repo by clicking the `Use this template` button in the top-right corner of
-this page. If you can't find the button, [this link][use-this-template]
-should work as well. Personally, I would recommend using the
-`Create a new repository` option, which will allow you to name the
-repository after your component. Given that you will be submitting pull
-requests to me through Carmen, you'll want to make sure your repository
-is public. Then, you can click `Create repository`. After that, you can
-go through all the usual steps of cloning a repository on your system to
-get to work. I use GitHub Desktop to clone projects, and it has a nice
-feature of letting you open a repo directly in VSCode from the
-`Repository` menu.
+Rather than building an inventory system around one specific application, the goal was to create a general-purpose component that can be reused by different clients without requiring them to understand its internal implementation.
 
-### Step 2: Install Recommended Plugins
+For example, a retail stockroom might use an inventory to track how many units of each product are available, while a game might use the same component to track items collected by a player.
 
-<!-- TODO: install recommended plugins and delete this comment -->
+Both applications rely on the same underlying Inventory abstraction.
 
-When you open VSCode with this project, you should get a notification in the
-bottom right corner that there are some recommended extensions to install.
-Click install all. If you ignored this message or it never came up, feel free
-to press CTRL+SHIFT+P and type "Show Recommended Extensions". Install all of the
-extensions listed.
+### Project Goals
 
-### Step 3: Install the Latest JDK
+- Apply object-oriented programming and abstraction.
+- Implement a layered component architecture.
+- Practice designing interfaces and abstract classes.
+- Use the OSU `Map` component for data representation.
+- Develop systematic unit tests using JUnit.
+- Implement standard Java object methods.
+- Build reusable software with separation of concerns.
 
-<!-- TODO: install latest JDK and delete this comment -->
+---
 
-If you do not have an available JDK on your system, you may be prompted to
-install one by VSCode. The default seems to be Red Hat's OpenJDK, which seems to
-require you to register for an account or to install on the command line.
-Regardless, there is no mac support. As a result, I would just recommend
-installing the latest JDK [directly from Oracle's site][jdk-downloads].
+## Features
 
-### Step 4: Add Key Libraries to Project
+### Inventory Management
 
-<!-- TODO: add key libraries to project and delete this comment -->
+The component supports fundamental inventory operations, including:
 
-As you are probably all aware at this point, you need the components jar to get
-anything running. My advice is to [download it from here][components-jar]. Then,
-drop it into the `lib` folder in the project. Git automatically ignores anything
-you put here by default, so don't worry about committing it to version control.
+- Adding items and their quantities.
+- Managing multiple quantities of the same item.
+- Removing inventory entries.
+- Retrieving the quantity associated with a particular item.
+- Determining the current inventory size.
+- Removing an available inventory entry when needed.
 
-Similarly, you will need the testing APIs (e.g., JUnit). Perhaps the easiest way
-to include them in your project is to click the beaker symbol in the left
-sidebar; it's right below the extensions button which looks like four squares.
-If you do not see this button, try creating a Java file in `src`. From there,
-you can click "Enable Java Tests" and then click "JUnit" from the
-dropdown. That's it! You should now see the two JUnit libraries in the lib
-folder.
+### Reusable Component Design
 
-**Note**: if you're using VSCode for class projects, you might be wondering
-why you never had to do this. In general, it's bad practice to commit binaries
-to version control. However, we have no way of managing dependencies with the
-custom `components.jar`, so I included them directly in the template. I did not
-include them here, so you could see how it might be done from scratch. If at any
-point you're struggling with Step 3, just copy the lib folder from the monorepo
-template.
+The Inventory component separates its public interface from its internal representation.
 
-## Next Steps
+Clients interact with the `Inventory` abstraction rather than directly accessing the underlying map. This makes the component reusable and allows its implementation to change without requiring changes to client programs.
 
-<!-- TODO: navigate to doc/DIRECTIONS.md and delete this comment -->
+### Standard Object Methods
 
-Now that you have everything setup, you can begin crafting your component. All
-of the directions you need to get started are in the
-[DIRECTIONS.md](doc\DIRECTIONS.md) file under the docs folder.
+The secondary implementation provides common Java methods:
 
-[components-jar]: https://cse22x1.engineering.osu.edu/common/components.jar
-[jdk-downloads]: https://www.oracle.com/java/technologies/downloads/
-[use-this-template]: https://github.com/new?template_name=portfolio-project&template_owner=jrg94
+- `equals()` — compares inventories based on their contents.
+- `hashCode()` — generates a hash code consistent with inventory equality.
+- `toString()` — provides a readable representation of an inventory.
+
+The hash code implementation is designed to be independent of the order in which inventory entries are stored.
+
+### Systematic Testing
+
+The project includes JUnit tests covering inventory operations, edge cases, and common object methods.
+
+Testing includes:
+
+- Adding items and quantities.
+- Checking quantities for existing and nonexistent items.
+- Case-sensitive item names.
+- Empty and populated inventories.
+- Inventory size behavior.
+- Removing quantities and inventory entries.
+- Verifying that query operations do not modify the inventory.
+- Testing equality, hash codes, and string representations.
+
+---
+
+## Architecture and Design
+
+The component follows the layered software design discipline taught in OSU CSE 2231.
+
+Its architecture separates fundamental operations, enhanced operations, shared secondary implementations, and concrete data representation.
+
+### 1. InventoryKernel
+
+**File:** `InventoryKernel.java`
+
+The kernel interface defines the fundamental operations required to manage an inventory.
+
+It establishes the core behavior that every implementation of the Inventory component must support.
+
+The kernel provides the foundation upon which the enhanced interface and concrete implementation are built.
+
+### 2. Inventory
+
+**File:** `Inventory.java`
+
+The Inventory interface extends the kernel interface with additional functionality.
+
+It provides the complete public interface that clients use when working with an inventory.
+
+This allows clients to interact with the component without depending on its internal data structure.
+
+### 3. InventorySecondary
+
+**File:** `InventorySecondary.java`
+
+The secondary abstract class provides implementations of common and secondary methods shared across Inventory implementations.
+
+It includes methods such as:
+
+- `equals()`
+- `hashCode()`
+- `toString()`
+
+Centralizing these implementations avoids unnecessary duplication and keeps the concrete implementation focused on its fundamental operations.
+
+### 4. Inventory1L
+
+**File:** `Inventory1L.java`
+
+The concrete implementation of the Inventory component.
+
+It uses the OSU `Map<String, Integer>` abstraction to represent inventory entries, where:
+
+- The key represents an item name.
+- The value represents the quantity associated with that item.
+
+This representation provides a straightforward way to associate item names with their quantities while keeping the underlying implementation hidden from clients.
+
+---
+
+## Project Structure
+
+```text
+inventory-component/
+│
+├── src/
+│   └── components/
+│       └── inventory/
+│           ├── InventoryKernel.java
+│           ├── Inventory.java
+│           ├── InventorySecondary.java
+│           └── Inventory1L.java
+│
+├── test/
+│   └── components/
+│       └── inventory/
+│           ├── Inventory1LTest.java
+│           └── InventoryTest.java
+│
+├── doc/
+│   └── DIRECTIONS.md
+│
+├── lib/
+│   └── Project libraries and dependencies
+│
+├── CHANGELOG.md
+├── README.md
+└── LICENSE
+```
+
+The two client programs, `StoreStockroom` and `LootBag`, demonstrate how the Inventory component can be reused in different application scenarios.
+
+### Source Code
+
+| File | Responsibility |
+|---|---|
+| `InventoryKernel.java` | Defines the fundamental inventory operations. |
+| `Inventory.java` | Defines the complete public Inventory interface. |
+| `InventorySecondary.java` | Implements shared secondary and common methods. |
+| `Inventory1L.java` | Provides the concrete map-backed implementation. |
+
+### Testing
+
+| File | Responsibility |
+|---|---|
+| `Inventory1LTest.java` | Tests the concrete `Inventory1L` implementation. |
+| `InventoryTest.java` | Tests the Inventory component's shared behavior. |
+
+### Documentation
+
+| File | Responsibility |
+|---|---|
+| `DIRECTIONS.md` | Contains the portfolio project reflection and assignment documentation. |
+| `CHANGELOG.md` | Records project changes and development history. |
+| `README.md` | Provides an overview of the project, architecture, and use cases. |
+
+---
+
+## Client Applications and Use Cases
+
+The component is demonstrated through two different applications.
+
+Both use the same Inventory abstraction, showing how a reusable component can support different client requirements.
+
+### 1. StoreStockroom
+
+A retail stockroom inventory application.
+
+This client uses the Inventory component to represent products and the quantities available in a stockroom.
+
+For example, a stockroom might track:
+
+| Item | Quantity |
+|---|---:|
+| Apples | 25 |
+| Bananas | 18 |
+| Oranges | 12 |
+| Milk | 8 |
+
+The inventory can be updated as products are received or removed. The client uses the Inventory interface to manage stock without needing to understand the underlying map representation.
+
+### 2. LootBag
+
+A game-inspired inventory application.
+
+This client uses the same Inventory component to represent items collected by a player.
+
+For example, a player's inventory might contain:
+
+| Item | Quantity |
+|---|---:|
+| Health Potions | 5 |
+| Gold Coins | 120 |
+| Iron Swords | 2 |
+| Healing Herbs | 8 |
+
+The player can collect items, track quantities, and remove items from their inventory.
+
+Unlike the stockroom application, this client demonstrates how the same component can support a game-related scenario.
+
+### Why Two Use Cases?
+
+These applications demonstrate the flexibility of component-based software design.
+
+Although both applications manage item quantities, they serve different purposes:
+
+- `StoreStockroom` focuses on managing retail product stock.
+- `LootBag` focuses on managing a player's collected game items.
+
+Neither client needs to know how the Inventory component stores its data internally.
+
+---
+
+## Technologies and Tools
+
+| Technology | Purpose |
+|---|---|
+| Java | Primary programming language. |
+| OSU Components | Component interfaces and map abstraction. |
+| JUnit | Unit testing and verification. |
+| VS Code | Development environment. |
+| Git | Version control. |
+| GitHub | Source code hosting and collaboration. |
+
+---
+
+## Testing
+
+Testing is an important part of the project.
+
+The Inventory component includes systematic JUnit tests designed to verify the behavior of its kernel, enhanced, and common methods.
+
+The tests cover normal operations, boundary conditions, and different inventory states.
+
+Particular attention is given to ensuring that methods behave correctly when inventories are empty, contain multiple entries, or are queried for items that do not exist.
+
+The test suite also verifies that query methods do not unintentionally modify the inventory.
+
+---
+
+## Key Concepts Demonstrated
+
+This project provided practical experience with several important software engineering concepts:
+
+- **Abstraction:** Defining component behavior through interfaces without exposing implementation details.
+- **Encapsulation:** Hiding the underlying map representation from client applications.
+- **Layered Architecture:** Separating kernel methods, enhanced methods, secondary implementations, and concrete implementations.
+- **Data Structures:** Using maps to associate item names with quantities.
+- **Software Testing:** Designing systematic tests for normal cases, edge cases, and common methods.
+- **Code Reusability:** Creating one component that supports multiple independent client applications.
+- **Version Control:** Managing project development using Git and GitHub.
+
+---
+
+## Learning Outcomes
+
+Through this project, I gained experience designing and implementing reusable Java components while following the OSU software development discipline.
+
+I developed a stronger understanding of how interfaces, abstract classes, and concrete implementations work together to create modular software.
+
+I also gained practical experience writing systematic JUnit tests, implementing common object methods, documenting code, and building client applications around reusable abstractions.
+
+Most importantly, this project reinforced the importance of separating a component's behavior from its implementation so that software can be reused in different contexts.
+
+---
+
+## Author
+
+**Tejas Naik**
+
+Computer Engineering Student  
+The Ohio State University
+
+Developed as part of **CSE 2231 — Software II: Software Development and Design**.
+
+---
